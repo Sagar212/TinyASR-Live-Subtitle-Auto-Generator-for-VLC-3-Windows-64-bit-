@@ -241,7 +241,59 @@
       background: rgba(255, 122, 24, 0.14);
       color: var(--accent-2);
     }
-    .arrow { color: var(--muted); font-weight: 700; }
+    .arrow { color: var(--muted); font-weight: 700; display: inline-block; }
+
+    @keyframes pipe-node {
+      0%, 100% {
+        border-color: var(--border);
+        box-shadow: none;
+        transform: translateY(0);
+      }
+      10%, 18% {
+        border-color: var(--accent);
+        box-shadow: 0 0 18px rgba(255, 122, 24, 0.35), inset 0 0 12px rgba(255, 122, 24, 0.12);
+        transform: translateY(-2px);
+      }
+      28% {
+        border-color: var(--border);
+        box-shadow: none;
+        transform: translateY(0);
+      }
+    }
+    @keyframes pipe-node-hl {
+      0%, 100% {
+        border-color: rgba(255, 122, 24, 0.55);
+        box-shadow: none;
+        transform: translateY(0);
+      }
+      10%, 18% {
+        border-color: var(--accent-2);
+        box-shadow: 0 0 22px rgba(255, 122, 24, 0.5), inset 0 0 14px rgba(255, 184, 92, 0.18);
+        transform: translateY(-2px);
+      }
+      28% {
+        border-color: rgba(255, 122, 24, 0.55);
+        box-shadow: none;
+        transform: translateY(0);
+      }
+    }
+    @keyframes pipe-arrow {
+      0%, 100% { color: var(--muted); transform: translateX(0); opacity: 0.55; }
+      10%, 18% { color: var(--accent-2); transform: translateX(3px); opacity: 1; }
+      28% { color: var(--muted); transform: translateX(0); opacity: 0.55; }
+    }
+    .pipeline .node { animation: pipe-node 5s ease-in-out infinite; }
+    .pipeline .node.hl { animation-name: pipe-node-hl; }
+    .pipeline .arrow { animation: pipe-arrow 5s ease-in-out infinite; }
+    .pipeline > :nth-child(1) { animation-delay: 0s; }
+    .pipeline > :nth-child(2) { animation-delay: 0.5s; }
+    .pipeline > :nth-child(3) { animation-delay: 1.0s; }
+    .pipeline > :nth-child(4) { animation-delay: 1.5s; }
+    .pipeline > :nth-child(5) { animation-delay: 2.0s; }
+    .pipeline > :nth-child(6) { animation-delay: 2.5s; }
+    .pipeline > :nth-child(7) { animation-delay: 3.0s; }
+    .pipeline > :nth-child(8) { animation-delay: 3.5s; }
+    .pipeline > :nth-child(9) { animation-delay: 4.0s; }
 
     /* Sections */
     section { padding: 68px 0; border-top: 1px solid var(--border); }
