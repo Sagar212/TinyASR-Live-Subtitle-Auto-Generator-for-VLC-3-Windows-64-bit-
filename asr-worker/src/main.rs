@@ -422,7 +422,6 @@ fn load_tinyasr_models(
 fn build_session_options(beam: usize, low_cpu: bool) -> tinyasr::Options {
     let t0 = Instant::now();
     tinyasr::Options {
-        start_lang: String::new(),
         clock: Some(Box::new(move || t0.elapsed().as_secs_f64())),
         decode_rtf: 0.1,
         beam: beam.max(1),
@@ -512,8 +511,7 @@ fn run_benchmark(args: &Args, wav_path: &Path) -> Result<(), Box<dyn std::error:
     let models = load_tinyasr_models(&model_path, &vad_path, args.threads)?;
     let load_ms = load_t0.elapsed().as_millis();
 
-    let langs = [args.lang.as_str()];
-    let mut sess = tinyasr::Session::new(&models, &langs, build_session_options(args.beam, args.low_cpu));
+    let mut sess = tinyasr::Session::new(&models, args.lang.as_str(), build_session_options(args.beam, args.low_cpu))?;
 
     let mut chunk_latencies_ms = Vec::new();
     let mut emitted_raw = 0usize;
@@ -659,10 +657,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
 
     let mut chunk = Vec::<f32>::with_capacity(CHUNK_SAMPLES);
-    let target_langs = [args.lang.as_str()];
-    let mut session = models
-        .as_ref()
-        .map(|m| tinyasr::Session::new(m, &target_langs, build_session_options(args.beam, args.low_cpu)));
+    let mut session = match models.as_ref() {
+        Some(m) => Some(tinyasr::Session::new(
+            m,
+            args.lang.as_str(),
+            build_session_options(args.beam, args.low_cpu),
+        )?),
+        None => None,
+    };
     let mut deduper = SubtitleDeduper::default();
     let mut committed_text = String::new();
     let idle_limit_ms = args.idle_timeout_secs.saturating_mul(1000);
@@ -699,9 +701,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             if let Some(m) = models.as_ref() {
                 session = Some(tinyasr::Session::new(
                     m,
-                    &target_langs,
+                    args.lang.as_str(),
                     build_session_options(args.beam, args.low_cpu),
-                ));
+                )?);
             }
             if deduper.should_emit("", true) {
                 emit_subtitle(
@@ -780,9 +782,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                                 &reply_tx,
                             );
                         }
-                    }
-                    tinyasr::Event::Language(code) => {
-                        eprintln!("[tinyasr] switched language: {code}");
                     }
                     tinyasr::Event::Eou { at, p } => {
                         eprintln!("[tinyasr] eou at={at:.2}s p={p:.2}");
