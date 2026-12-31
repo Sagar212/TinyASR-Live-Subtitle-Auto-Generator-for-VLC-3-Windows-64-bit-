@@ -603,6 +603,24 @@ static void *IoThread(void *data)
     return NULL;
 }
 
+/*
+ * Safe replacement for VLC's inline var_InheritString():
+ * VLC's header frees empty strings ("") using the plugin's CRT free() (UCRT),
+ * which crashes (0xc0000374) because libvlccore.dll allocates on msvcrt.dll!
+ */
+static char *vlc_inherit_string_safe(vlc_object_t *p_obj, const char *name)
+{
+    vlc_value_t val;
+    val.psz_string = NULL;
+    if (var_Inherit(p_obj, name, VLC_VAR_STRING, &val) != VLC_SUCCESS)
+        return NULL;
+    if (val.psz_string && val.psz_string[0] == '\0') {
+        vlc_crt_free(val.psz_string);
+        return NULL;
+    }
+    return val.psz_string;
+}
+
 static int Open(vlc_object_t *p_this)
 {
     filter_t *p_filter = (filter_t *)p_this;
@@ -631,8 +649,8 @@ static int Open(vlc_object_t *p_this)
     p_sys->threads = (int)var_InheritInteger(p_filter, "tinyasr-threads");
     p_sys->beam = (int)var_InheritInteger(p_filter, "tinyasr-beam");
     p_sys->low_cpu = var_InheritBool(p_filter, "tinyasr-low-cpu");
-    p_sys->lang = var_InheritString(p_filter, "tinyasr-lang");
-    p_sys->worker_path = var_InheritString(p_filter, "tinyasr-worker-path");
+    p_sys->lang = vlc_inherit_string_safe(VLC_OBJECT(p_filter), "tinyasr-lang");
+    p_sys->worker_path = vlc_inherit_string_safe(VLC_OBJECT(p_filter), "tinyasr-worker-path");
     p_sys->sample_rate_in = p_filter->fmt_in.audio.i_rate;
     p_sys->channels_in = aout_FormatNbChannels(&p_filter->fmt_in.audio);
     p_sys->last_pts = VLC_TS_INVALID;
