@@ -627,21 +627,42 @@
     (async () => {
       const el = document.getElementById("download-count");
       if (!el) return;
+      const CACHE_KEY = "tinyasr_vlc_dl_count";
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) el.textContent = cached;
+
       try {
         const res = await fetch(
-          "https://api.github.com/repos/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases?t=" + Date.now(),
-          { cache: "no-store" }
+          "https://api.github.com/repos/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases"
         );
-        if (!res.ok) return;
-        const releases = await res.json();
-        const total = releases.reduce(
-          (sum, rel) =>
-            sum + (rel.assets || []).reduce((a, asset) => a + (asset.download_count || 0), 0),
-          0
+        if (res.ok) {
+          const releases = await res.json();
+          const total = releases.reduce(
+            (sum, rel) =>
+              sum + (rel.assets || []).reduce((a, asset) => a + (asset.download_count || 0), 0),
+            0
+          );
+          const formatted = total.toLocaleString();
+          el.textContent = formatted;
+          localStorage.setItem(CACHE_KEY, formatted);
+          return;
+        }
+      } catch (_) {}
+
+      // Fallback when GitHub's unauthenticated API hits its 60/hr IP rate limit
+      try {
+        const res = await fetch(
+          "https://img.shields.io/github/downloads/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/total.json"
         );
-        el.textContent = total.toLocaleString();
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.message) {
+            el.textContent = data.message;
+            localStorage.setItem(CACHE_KEY, data.message);
+          }
+        }
       } catch (_) {
-        el.textContent = "—";
+        if (!cached) el.textContent = "—";
       }
     })();
   </script>
