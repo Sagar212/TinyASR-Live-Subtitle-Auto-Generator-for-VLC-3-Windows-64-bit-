@@ -481,7 +481,7 @@
         <h3>What's New in v0.2.0</h3>
         <p style="margin-bottom: 10px;">Engineering &amp; reliability release (preserves bit-identical pre-mute audio playback):</p>
         <ul style="margin-left: 18px; color: var(--muted); font-size: 0.93rem; display: grid; gap: 6px;">
-          <li><strong>TinyASR pinned to Apache-2.0</strong> (<code>ded454fb</code>) with full <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">THIRD-PARTY-NOTICES.md</a>.</li>
+          <li><strong>TinyASR v0.1.0 pinned to Apache-2.0</strong> (commit <code>ded454fb</code>) with full <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">THIRD-PARTY-NOTICES.md</a>.</li>
           <li><strong>Crash fix (<code>0xc0000374</code>):</strong> Safe <code>msvcrt!free</code> handling for <code>var_InheritString</code> and <code>INPUT_GET_VOUTS</code> across UCRT/MSVCRT heaps.</li>
           <li><strong>C11 atomic ring buffer</strong> + automatic TCP reconnect on malformed/truncated frames + worker auto-restart with backoff.</li>
           <li><strong>Smoother subtitles:</strong> Duplicate/flicker suppression, dynamic OSD duration, and active-client isolation across track switches.</li>
@@ -512,7 +512,7 @@
         <p>Proudly built on open-source software and shared freely under the MIT License.</p>
       </div>
       <ul class="clean">
-        <li><strong>TinyASR Engine:</strong> <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">dkaraush/tinyasr</a> — lightweight INT4 streaming speech recognition in Rust (<strong>Apache-2.0</strong> upstream).</li>
+        <li><strong>TinyASR Engine:</strong> <a href="https://github.com/dkaraush/tinyasr/tree/ded454fb883c967cbb970a866170ada4b7f85fc9" target="_blank" rel="noopener">dkaraush/tinyasr</a> <code>v0.1.0</code> (commit <code>ded454fb</code>) — lightweight INT4 streaming speech recognition in Rust (<strong>Apache-2.0</strong>).</li>
         <li><strong>Model Packs:</strong> <a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TelegramMessenger/TinyASR</a> on Hugging Face (<code>en-ru-uk.tzf</code>, Apache-2.0, &amp; <code>silero_vad.onnx</code>, MIT).</li>
         <li><strong>Voice Activity Detection:</strong> <a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD</a> — suppresses silence and non-speech audio (MIT).</li>
         <li><strong>Media Player:</strong> <a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">VideoLAN VLC Media Player 3.0.24</a> — official <code>audio filter</code> plugin API (LGPL-2.1-or-later, dynamically linked).</li>
