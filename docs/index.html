@@ -178,6 +178,7 @@
         <div class="stat"><strong>100–250 ms</strong><span>Live caption latency</span></div>
         <div class="stat"><strong>100% Offline</strong><span>No cloud or API keys</span></div>
         <div class="stat"><strong>Pre-Mute</strong><span>Works at 0% volume</span></div>
+        <div class="stat"><strong id="download-count">—</strong><span>Release downloads</span></div>
       </div>
     </div>
   </header>
@@ -266,5 +267,27 @@
       </p>
     </div>
   </footer>
+
+  <script>
+    (async () => {
+      const el = document.getElementById("download-count");
+      if (!el) return;
+      try {
+        const res = await fetch(
+          "https://api.github.com/repos/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases"
+        );
+        if (!res.ok) return;
+        const releases = await res.json();
+        const total = releases.reduce(
+          (sum, rel) =>
+            sum + (rel.assets || []).reduce((a, asset) => a + (asset.download_count || 0), 0),
+          0
+        );
+        el.textContent = total.toLocaleString();
+      } catch (_) {
+        el.textContent = "—";
+      }
+    })();
+  </script>
 </body>
 </html>
