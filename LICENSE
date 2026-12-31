@@ -1,22 +1,4 @@
-Licensing Notice — VLC-TinyASR-Live-Subtitles
-
-1. Project glue code (VLC C plugin `vlc-plugin/tinyasr_filter.c`, Rust worker wrapper
-   `asr-worker/src/main.rs`, scripts, installer, and documentation) is authored by
-   Sagar Jadhav (2026) and originally licensed under the MIT License (text below).
-
-2. Combined binary license (`GPL-3.0-or-later`):
-   `vlc-tinyasr-worker.exe` statically links the `tinyasr` Rust crate (v0.1.0,
-   https://github.com/dkaraush/tinyasr), which is licensed under GPL-3.0-or-later.
-   Therefore, any redistributed compiled binary of `vlc-tinyasr-worker.exe` is
-   governed by the GNU General Public License v3.0 or later (GPL-3.0-or-later),
-   and corresponding source code is provided in this repository.
-   The full GPL-3.0 text is available at: https://www.gnu.org/licenses/gpl-3.0.txt
-
-3. Silero VAD (`silero_vad.onnx`) is licensed under the MIT License
-   (https://github.com/snakers4/silero-vad).
-
--------------------------------------------------------------------------------
-MIT License (for original project wrapper/plugin code)
+MIT License
 
 Copyright (c) 2026 Sagar Jadhav
 

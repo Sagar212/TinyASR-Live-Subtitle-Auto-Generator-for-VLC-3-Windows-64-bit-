@@ -30,5 +30,5 @@ Real-time, **100% offline** AI subtitles inside **VLC Media Player 3.0.x**. Work
 Double-click **`Uninstall_TinyASR_VLC.bat`** → click **Yes** (removes plugin DLL, worker config, legacy Lua extension, and temp subtitle file).
 
 ## Credits & License
-- Built on **[TinyASR](https://github.com/dkaraush/tinyasr)** (`tinyasr` Rust crate, **GPL-3.0-or-later**) and **[Silero VAD](https://github.com/snakers4/silero-vad)** (MIT).
-- Original plugin/wrapper code: MIT; combined `vlc-tinyasr-worker.exe` binary redistributions: **GPL-3.0-or-later** (see `LICENSE`).
+- Built on **[TinyASR](https://github.com/dkaraush/tinyasr)** (`tinyasr` Rust crate) and **Silero VAD**
+- Licensed under the **MIT License** (see `LICENSE`)
