@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyASR Live Subtitle Auto-Generator for VLC 3</title>
+  <meta name="description" content="Real-time, 100% offline AI subtitle auto-generator for VLC Media Player 3.0.x (Windows 11 64-bit) powered by TinyASR and Silero VAD." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-2: #19202e;
+      --border: #263042;
+      --text: #e6ebf5;
+      --muted: #9aa7bd;
+      --accent: #ff7a18;
+      --accent-2: #ffb347;
+      --green: #3ddc97;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1c1624 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+    header {
+      padding: 72px 0 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 122, 24, 0.14);
+      border: 1px solid rgba(255, 122, 24, 0.4);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; opacity: 0.95; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #e65c00);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 122, 24, 0.28);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 40px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--green); }
+    .stat span { color: var(--muted); font-size: 0.88rem; }
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.7rem; margin-bottom: 24px; letter-spacing: -0.01em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .steps { display: grid; gap: 14px; }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 122, 24, 0.18);
+      border: 1px solid var(--accent);
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    code {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: #ffd099;
+    }
+    ul.clean { list-style: none; display: grid; gap: 10px; }
+    ul.clean li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    ul.clean li strong { color: var(--text); }
+    footer {
+      padding: 40px 0 56px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer p + p { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Free &amp; Open Source &bull; MIT License &bull; VLC 3.0.x (Windows 64-bit)</div>
+      <h1>TinyASR <span>Live Subtitle Auto-Generator</span> for VLC 3</h1>
+      <p class="lead">
+        Generate real-time, <strong>100% offline</strong> AI subtitles directly inside standard unmodified VLC Media Player — even when volume is <strong>0% or muted</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases/tag/v0.1.0" target="_blank" rel="noopener">Download Release (v0.1.0)</a>
+        <a class="btn btn-secondary" href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-" target="_blank" rel="noopener">View Source Code</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>~55 MB</strong><span>Total RAM with models</span></div>
+        <div class="stat"><strong>100–250 ms</strong><span>Live caption latency</span></div>
+        <div class="stat"><strong>100% Offline</strong><span>No cloud or API keys</span></div>
+        <div class="stat"><strong>Pre-Mute</strong><span>Works at 0% volume</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Why TinyASR for VLC?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Works When Muted</h3>
+          <p>Captures decoded PCM inside VLC's audio filter chain before the volume/mute stage — no microphone and no Windows loopback needed.</p>
+        </div>
+        <div class="card">
+          <h3>100% Private &amp; Offline</h3>
+          <p>Powered by a lightweight quantized INT4 TinyASR model and Silero VAD running locally on your CPU with AVX2 acceleration.</p>
+        </div>
+        <div class="card">
+          <h3>Zero Manual Scripts</h3>
+          <p>The plugin automatically launches the Rust transcription worker silently in the background and renders captions natively via VLC OSD.</p>
+        </div>
+        <div class="card">
+          <h3>Glitch-Free Lock-Free Audio</h3>
+          <p>Uses a fixed single-producer single-consumer ring buffer so VLC's real-time audio playback thread never blocks.</p>
+        </div>
+        <div class="card">
+          <h3>Seek &amp; Fast-Forward Safe</h3>
+          <p>Automatically resets buffered audio on seek/flush and clears stale captions immediately.</p>
+        </div>
+        <div class="card">
+          <h3>No VLC Modification</h3>
+          <p>Works directly with standard, unmodified VLC 3.0.x (64-bit) — drops one small DLL into VLC's plugin folder.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick Start (3 Steps)</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div><strong>Extract &amp; Install:</strong> Download <code>VLC-TinyASR-Live-Subtitles-v0.1.0-win64.zip</code>, extract it, double-click <code>Install_TinyASR_VLC.bat</code>, and click <strong>Yes</strong> on the UAC prompt.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div><strong>Enable in VLC:</strong> Open VLC → <strong>Tools → Preferences → Show settings: All → Audio → Filters</strong> → check <strong>TinyASR</strong> → click <strong>Save</strong>.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div><strong>Restart &amp; Play:</strong> Restart VLC and play any video — live subtitles start and display automatically at the bottom of the screen.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>If Install or Subtitles Fail</h2>
+      <ul class="clean">
+        <li><strong>VLC version:</strong> Ensure 64-bit VLC <strong>3.0.x</strong> is installed at <code>C:\Program Files\VideoLAN\VLC\</code>.</li>
+        <li><strong>Close VLC first:</strong> Close VLC before running the installer so the DLL isn't locked.</li>
+        <li><strong>Approve UAC:</strong> Administrator rights are required once to write to <code>C:\Program Files\</code>.</li>
+        <li><strong>Keep folder together:</strong> Keep <code>target\release\vlc-tinyasr-worker.exe</code> and <code>models\</code> in the same extracted folder.</li>
+        <li><strong>Custom path:</strong> If extracted elsewhere, update <code>tinyasr-worker-path</code> under <strong>Tools → Preferences → All → Audio → Filters → TinyASR</strong>.</li>
+        <li><strong>Uninstall:</strong> Double-click <code>Uninstall_TinyASR_VLC.bat</code> → click <strong>Yes</strong>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Credits &amp; Open Source</h2>
+      <ul class="clean">
+        <li><strong>TinyASR Engine:</strong> Built on <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">dkaraush/tinyasr</a> (quantized INT4 streaming speech recognition in Rust) and model weights from <a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TelegramMessenger/TinyASR</a>.</li>
+        <li><strong>Voice Activity Detection:</strong> Uses <a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD</a> (<code>silero_vad.onnx</code>) to suppress silence and non-speech audio.</li>
+        <li><strong>Media Player:</strong> Integrates with <a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">VideoLAN VLC Media Player 3.0.x</a> using the official VLC audio filter plugin API.</li>
+        <li><strong>Project Author:</strong> <a href="https://github.com/Sagar212" target="_blank" rel="noopener">Sagar Jadhav</a> — released under the <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>TinyASR Live Subtitle Auto-Generator for VLC 3 &bull; Free &amp; Open Source (MIT License)</p>
+      <p>
+        <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-" target="_blank" rel="noopener">GitHub Repository</a>
+        &nbsp;&bull;&nbsp;
+        <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases" target="_blank" rel="noopener">Releases</a>
+        &nbsp;&bull;&nbsp;
+        <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/issues" target="_blank" rel="noopener">Report an Issue</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
