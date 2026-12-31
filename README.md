@@ -29,6 +29,9 @@ Real-time, **100% offline** AI subtitles inside **VLC Media Player 3.0.x**. Work
 ## Uninstall
 Double-click **`Uninstall_TinyASR_VLC.bat`** → click **Yes** (removes plugin DLL, worker config, legacy Lua extension, and temp subtitle file).
 
-## Credits & License
-- Built on **[TinyASR](https://github.com/dkaraush/tinyasr)** (`tinyasr` Rust crate) and **Silero VAD**
-- Licensed under the **MIT License** (see `LICENSE`)
+## Credits & Third-Party Licenses
+- Original project source code: **MIT License** (see [LICENSE](LICENSE)).
+- **[TinyASR](https://github.com/dkaraush/tinyasr)** (engine) & **[TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR)** (`en-ru-uk.tzf` model): **Apache-2.0** upstream *(note: crates.io `tinyasr = "0.1.0"` was published under GPL-3.0-or-later prior to relicensing)*.
+- **[Silero VAD](https://github.com/snakers4/silero-vad)** (`silero_vad.onnx`): **MIT License**.
+- **VideoLAN VLC 3.0.24 plugin headers**: **LGPL-2.1-or-later** (dynamically linked at runtime).
+- Full dependency-by-dependency notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
