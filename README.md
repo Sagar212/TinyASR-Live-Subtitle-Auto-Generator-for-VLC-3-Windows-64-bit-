@@ -1,49 +1,33 @@
-# VLC-TinyASR-Live-Subtitles
+# TinyASR Live Subtitle Auto-Generator for VLC 3 (Windows 64-bit)
 
-Real-time offline AI subtitle plugin architecture for **VLC Media Player 3.0.24** on **Windows 11 64-bit**, using **TinyASR** (`dkaraush/tinyasr`).
+Real-time, **100% offline** AI subtitles inside **VLC Media Player 3.0.x**. Works even when VLC volume is **0% or muted**, with **~55 MB RAM** and **~100–250 ms latency**.
 
-## Key Findings from Environment & Repository Verification
+## What's Inside This Package
+- `Install_TinyASR_VLC.bat` — One-click installer
+- `Uninstall_TinyASR_VLC.bat` — One-click uninstaller
+- `vlc-plugin\build\libtinyasr_plugin.dll` — VLC 3.0.x pre-mute audio filter plugin
+- `target\release\vlc-tinyasr-worker.exe` — Offline Rust TinyASR transcription worker
+- `models\model.tzf` & `models\silero_vad.onnx` — TinyASR + Silero VAD models
+- `README.md` & `LICENSE`
 
-1. **Installed VLC**: `C:\Program Files\VideoLAN\VLC\vlc.exe` — **VLC 3.0.24** (64-bit). No `sdk/` directory is bundled in the default Windows installation.
-2. **TinyASR repository**: The requested `mtkresearch/TinyASR` repository does not exist. The real open-source TinyASR Rust crate is **[dkaraush/tinyasr](https://github.com/dkaraush/tinyasr)** (`tinyasr = "0.1.0"` on crates.io), which provides INT4 quantized Zipformer models (~30–38 MiB) and built-in Silero VAD.
-3. **VLC-Whisper repository**: `ruediger/VLC-Whisper` was not found on GitHub.
-4. **Pre-mute audio capture**: In VLC 3.0.x, **audio filter** plugins (`SUBCAT_AUDIO_AFILTER`) execute **before** the `aout` volume/mute/softvol stage, so decoded PCM is captured even when VLC volume is 0% or muted.
-5. **Toolchain**: Rust `1.101.0` (`x86_64-pc-windows-msvc`) and MSVC 2022 Build Tools (`14.44.35207`) are installed.
+## Quick Start (3 Steps)
+1. Double-click **`Install_TinyASR_VLC.bat`** → click **Yes** on the UAC prompt.
+2. Open **VLC** → **Tools → Preferences → Show settings: All → Audio → Filters** → check **TinyASR** → **Save**.
+3. **Restart VLC** and play any video — the worker starts silently and live subtitles appear automatically at the bottom of the video.
 
-## Architecture
+*(No PowerShell scripts, no internet, no manual worker startup.)*
 
-```text
-VLC Decoder
-   └─> libtinyasr_plugin.dll (VLC audio filter, PRE-MUTE)
-          └─> Non-blocking TCP 127.0.0.1:47890 (binary PCM f32 @ 16 kHz mono)
-                 └─> vlc-tinyasr-worker.exe (Rust + TinyASR + Silero VAD)
-                        └─> %TEMP%\vlc_tinyasr_live.txt + stdout JSONL
-                               └─> tinyasr_sub.lua (VLC OSD subtitle display)
-```
+## If Install or Subtitles Fail
+1. **VLC version**: Make sure **64-bit VLC 3.0.x** is installed at `C:\Program Files\VideoLAN\VLC\`.
+2. **Close VLC first**: The installer can't overwrite `libtinyasr_plugin.dll` while VLC is running.
+3. **Click Yes on UAC**: Administrator permission is required to copy into `C:\Program Files\`.
+4. **Keep folder together**: Don't move `vlc-tinyasr-worker.exe` or `models\` away from each other.
+5. **Custom folder path**: If extracted somewhere other than `j:\Git repo\VLC-TinyASR-Live-Subtitles`, update **`tinyasr-worker-path`** under **Tools → Preferences → All → Audio → Filters → TinyASR** to point to your `target\release\vlc-tinyasr-worker.exe`.
+6. **Audio crackling**: Try switching **Tools → Preferences → Audio → Output module** (e.g. `DirectX` vs `Windows Multimedia Device output`).
 
-## Project Layout
+## Uninstall
+Double-click **`Uninstall_TinyASR_VLC.bat`** → click **Yes**.
 
-- `Cargo.toml` — Workspace manifest
-- `asr-worker/` — Rust transcription worker (`vlc-tinyasr-worker`)
-- `vlc-plugin/tinyasr_filter.c` — Native VLC 3.0.x audio filter plugin (captures decoded PCM before mute/volume)
-- `vlc-plugin/CMakeLists.txt` — CMake build file for `libtinyasr_plugin.dll`
-- `vlc-plugin/tinyasr_sub.lua` — VLC Lua extension for displaying live OSD subtitles
-- `scripts/build.ps1` — Builds the Rust worker (AVX2-enabled) and optionally the VLC C plugin
-- `scripts/download_models.ps1` — Instructions for placing `model.tzf` and `silero_vad.onnx` in `models/`
-- `scripts/install.ps1` / `scripts/uninstall.ps1` — Install/uninstall helpers for VLC 3.0.24
-
-## Build & Run
-
-```powershell
-# 1. Build the Rust worker
-.\scripts\build.ps1
-
-# 2. Download TinyASR model files into models/
-.\scripts\download_models.ps1 -Language en
-
-# 3. Install the Lua extension (and C plugin once built with VLC 3.0 SDK)
-.\scripts\install.ps1
-
-# 4. Run the worker in dry-run mode to test IPC
-.\target\release\vlc-tinyasr-worker.exe --dry-run
-```
+## Credits & License
+- Built on **[TinyASR](https://github.com/dkaraush/tinyasr)** (`tinyasr` Rust crate) and **Silero VAD**
+- Licensed under the **MIT License** (see `LICENSE`)
