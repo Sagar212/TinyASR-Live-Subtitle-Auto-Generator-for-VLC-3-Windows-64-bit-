@@ -360,7 +360,7 @@
       </p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases/tag/v0.1.0" target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases/download/v0.1.0/VLC-TinyASR-Live-Subtitles-v0.1.0-win64.zip">
           ⬇ Download Plugin v0.1.0
         </a>
         <a class="btn btn-vlc" href="https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe" target="_blank" rel="noopener">
@@ -509,7 +509,8 @@
       if (!el) return;
       try {
         const res = await fetch(
-          "https://api.github.com/repos/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases"
+          "https://api.github.com/repos/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases?t=" + Date.now(),
+          { cache: "no-store" }
         );
         if (!res.ok) return;
         const releases = await res.json();
