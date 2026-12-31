@@ -353,15 +353,15 @@
 
   <header>
     <div class="container">
-      <div class="badge"><span class="pulse"></span> Free &amp; Open Source &bull; MIT License &bull; Windows 11 64-bit</div>
+      <div class="badge"><span class="pulse"></span> v0.2.0 &bull; Free &amp; Open Source &bull; MIT License &bull; Windows 11 64-bit</div>
       <h1>Live Offline AI Subtitles for <span class="grad">VLC Media Player 3</span></h1>
       <p class="lead">
         Auto-generate accurate real-time subtitles directly inside standard, unmodified <strong>VLC 3.0.24</strong> — powered by <strong>TinyASR</strong> and <strong>Silero VAD</strong>. Works even when VLC volume is <strong>0% or muted</strong>.
       </p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases/download/v0.1.0/VLC-TinyASR-Live-Subtitles-v0.1.0-win64.zip">
-          ⬇ Download Plugin v0.1.0
+        <a class="btn btn-primary" href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases/download/v0.2.0/VLC-TinyASR-Live-Subtitles-v0.2.0-win64.zip">
+          ⬇ Download Plugin v0.2.0
         </a>
         <a class="btn btn-vlc" href="https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe" target="_blank" rel="noopener">
           🎬 Official VLC 3.0.24 (Win64)
@@ -459,7 +459,7 @@
         </div>
         <div class="step">
           <div class="step-num">1</div>
-          <div><strong>Extract &amp; Install:</strong> Download <code>VLC-TinyASR-Live-Subtitles-v0.1.0-win64.zip</code>, extract it, double-click <code>Install_TinyASR_VLC.bat</code>, and click <strong>Yes</strong> on the UAC prompt.</div>
+          <div><strong>Extract &amp; Install:</strong> Download <code>VLC-TinyASR-Live-Subtitles-v0.2.0-win64.zip</code>, extract it, double-click <code>Install_TinyASR_VLC.bat</code>, and click <strong>Yes</strong> on the UAC prompt.</div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
@@ -477,6 +477,18 @@
           <strong>Tools → Preferences → Show settings: All → Audio → Filters</strong> — check <strong>TinyASR real-time AI subtitles</strong> and click <strong>Save</strong>.
         </figcaption>
       </figure>
+      <div class="card" style="margin-top: 24px;">
+        <h3>What's New in v0.2.0</h3>
+        <p style="margin-bottom: 10px;">Engineering &amp; reliability release (preserves bit-identical pre-mute audio playback):</p>
+        <ul style="margin-left: 18px; color: var(--muted); font-size: 0.93rem; display: grid; gap: 6px;">
+          <li><strong>TinyASR pinned to Apache-2.0</strong> (<code>ded454fb</code>) with full <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">THIRD-PARTY-NOTICES.md</a>.</li>
+          <li><strong>Crash fix (<code>0xc0000374</code>):</strong> Safe <code>msvcrt!free</code> handling for <code>var_InheritString</code> and <code>INPUT_GET_VOUTS</code> across UCRT/MSVCRT heaps.</li>
+          <li><strong>C11 atomic ring buffer</strong> + automatic TCP reconnect on malformed/truncated frames + worker auto-restart with backoff.</li>
+          <li><strong>Smoother subtitles:</strong> Duplicate/flicker suppression, dynamic OSD duration, and active-client isolation across track switches.</li>
+          <li><strong>Portable installer:</strong> Zero hard-coded paths — auto-registers worker path in <code>%LOCALAPPDATA%\TinyASR-VLC\worker_path.txt</code>, plus idle worker auto-exit (180 s).</li>
+          <li><strong>Tunable VLC options:</strong> Added <code>tinyasr-threads</code>, <code>tinyasr-beam</code>, and <code>tinyasr-low-cpu</code> (up to ~61% lower CPU at <code>threads=4, low_cpu=true</code>).</li>
+        </ul>
+      </div>
     </section>
 
     <section id="troubleshoot">
