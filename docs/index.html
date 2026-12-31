@@ -245,55 +245,67 @@
 
     @keyframes pipe-node {
       0%, 100% {
+        background: var(--surface-2);
         border-color: var(--border);
+        color: var(--text);
         box-shadow: none;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
-      10%, 18% {
+      8%, 20% {
+        background: rgba(255, 122, 24, 0.28);
         border-color: var(--accent);
-        box-shadow: 0 0 18px rgba(255, 122, 24, 0.35), inset 0 0 12px rgba(255, 122, 24, 0.12);
-        transform: translateY(-2px);
+        color: #fff;
+        box-shadow: 0 0 24px rgba(255, 122, 24, 0.55), inset 0 0 12px rgba(255, 184, 92, 0.2);
+        transform: translateY(-3px) scale(1.03);
       }
-      28% {
+      32% {
+        background: var(--surface-2);
         border-color: var(--border);
+        color: var(--text);
         box-shadow: none;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
     @keyframes pipe-node-hl {
       0%, 100% {
+        background: rgba(255, 122, 24, 0.14);
         border-color: rgba(255, 122, 24, 0.55);
+        color: var(--accent-2);
         box-shadow: none;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
-      10%, 18% {
-        border-color: var(--accent-2);
-        box-shadow: 0 0 22px rgba(255, 122, 24, 0.5), inset 0 0 14px rgba(255, 184, 92, 0.18);
-        transform: translateY(-2px);
+      8%, 20% {
+        background: linear-gradient(135deg, rgba(255, 122, 24, 0.55), rgba(255, 184, 92, 0.35));
+        border-color: #ffd08a;
+        color: #fff;
+        box-shadow: 0 0 28px rgba(255, 122, 24, 0.65), inset 0 0 14px rgba(255, 224, 163, 0.25);
+        transform: translateY(-3px) scale(1.04);
       }
-      28% {
+      32% {
+        background: rgba(255, 122, 24, 0.14);
         border-color: rgba(255, 122, 24, 0.55);
+        color: var(--accent-2);
         box-shadow: none;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
     @keyframes pipe-arrow {
-      0%, 100% { color: var(--muted); transform: translateX(0); opacity: 0.55; }
-      10%, 18% { color: var(--accent-2); transform: translateX(3px); opacity: 1; }
-      28% { color: var(--muted); transform: translateX(0); opacity: 0.55; }
+      0%, 100% { color: var(--muted); transform: translateX(0) scale(1); opacity: 0.45; }
+      8%, 20% { color: #ffd08a; transform: translateX(4px) scale(1.25); opacity: 1; text-shadow: 0 0 10px rgba(255, 122, 24, 0.8); }
+      32% { color: var(--muted); transform: translateX(0) scale(1); opacity: 0.45; }
     }
-    .pipeline .node { animation: pipe-node 5s ease-in-out infinite; }
+    .pipeline .node { animation: pipe-node 3.6s ease-in-out infinite; }
     .pipeline .node.hl { animation-name: pipe-node-hl; }
-    .pipeline .arrow { animation: pipe-arrow 5s ease-in-out infinite; }
+    .pipeline .arrow { animation: pipe-arrow 3.6s ease-in-out infinite; }
     .pipeline > :nth-child(1) { animation-delay: 0s; }
-    .pipeline > :nth-child(2) { animation-delay: 0.5s; }
-    .pipeline > :nth-child(3) { animation-delay: 1.0s; }
-    .pipeline > :nth-child(4) { animation-delay: 1.5s; }
-    .pipeline > :nth-child(5) { animation-delay: 2.0s; }
-    .pipeline > :nth-child(6) { animation-delay: 2.5s; }
-    .pipeline > :nth-child(7) { animation-delay: 3.0s; }
-    .pipeline > :nth-child(8) { animation-delay: 3.5s; }
-    .pipeline > :nth-child(9) { animation-delay: 4.0s; }
+    .pipeline > :nth-child(2) { animation-delay: 0.36s; }
+    .pipeline > :nth-child(3) { animation-delay: 0.72s; }
+    .pipeline > :nth-child(4) { animation-delay: 1.08s; }
+    .pipeline > :nth-child(5) { animation-delay: 1.44s; }
+    .pipeline > :nth-child(6) { animation-delay: 1.80s; }
+    .pipeline > :nth-child(7) { animation-delay: 2.16s; }
+    .pipeline > :nth-child(8) { animation-delay: 2.52s; }
+    .pipeline > :nth-child(9) { animation-delay: 2.88s; }
 
     /* Sections */
     section { padding: 68px 0; border-top: 1px solid var(--border); }
