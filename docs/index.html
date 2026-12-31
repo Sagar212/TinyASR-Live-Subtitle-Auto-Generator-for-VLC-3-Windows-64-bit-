@@ -5,7 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TinyASR Live Subtitle Auto-Generator for VLC 3</title>
   <meta name="description" content="Real-time, 100% offline AI subtitle auto-generator for VLC Media Player 3.0.24 (Windows 11 64-bit) powered by TinyASR and Silero VAD." />
+  <meta name="theme-color" content="#07090f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Live AI Subtitles for VLC. Offline. Just 35 MB." />
+  <meta property="og:description" content="Real-time, 100% offline AI subtitles inside VLC 3.0.x. Works muted or at 0% volume. Free & open source." />
+  <meta property="og:image" content="https://sagar212.github.io/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/images/live-sub-2.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ff7a18'/%3E%3Cpath d='M38 28l36 22-36 22z' fill='white'/%3E%3C/svg%3E" />
   <style>
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    details.faq { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+    details.faq summary { cursor: pointer; font-weight: 600; }
+    details.faq p { margin-top: 8px; color: var(--muted); font-size: 0.93rem; }
+    .nav-cta { background: linear-gradient(135deg, var(--accent), #e65100); color: #fff !important; padding: 6px 14px; border-radius: 8px; font-weight: 600; }
+    @media (max-width: 680px) { .nav-links { display: flex !important; gap: 0; } .nav-links a:not(.nav-cta) { display: none; } }
     :root {
       --bg: #07090f;
       --bg-elev: rgba(19, 24, 38, 0.72);
@@ -346,7 +359,9 @@
         <a href="#features">Features</a>
         <a href="#install">Install</a>
         <a href="#troubleshoot">Troubleshooting</a>
+        <a href="#faq">FAQ</a>
         <a href="#credits">Credits</a>
+        <a class="nav-cta" href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases/latest">Download</a>
       </div>
     </div>
   </nav>
@@ -404,11 +419,11 @@
 
       <div class="grid" style="margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
         <figure style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 10px;">
-          <img src="images/live-sub-1.jpg" alt="Live TinyASR subtitle in VLC: We're coming too..." style="width: 100%; height: auto; border-radius: 8px; display: block;" />
+          <img loading="lazy" src="images/live-sub-1.jpg" alt="Live TinyASR subtitle in VLC: We're coming too..." style="width: 100%; height: auto; border-radius: 8px; display: block;" />
           <figcaption style="margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center;">Real-time partial caption with natural punctuation</figcaption>
         </figure>
         <figure style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 10px;">
-          <img src="images/live-sub-2.jpg" alt="Live TinyASR subtitle in VLC: Well, that rules you out, Pip." style="width: 100%; height: auto; border-radius: 8px; display: block;" />
+          <img loading="lazy" src="images/live-sub-2.jpg" alt="Live TinyASR subtitle in VLC: Well, that rules you out, Pip." style="width: 100%; height: auto; border-radius: 8px; display: block;" />
           <figcaption style="margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center;">Clean native VLC OSD rendering — 100% offline</figcaption>
         </figure>
       </div>
@@ -472,7 +487,7 @@
       </div>
 
       <figure style="margin-top: 24px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px; padding: 14px; text-align: center;">
-        <img src="images/vlc-enable-tinyasr.png" alt="VLC Advanced Preferences showing TinyASR real-time AI subtitles enabled under Audio Filters" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
+        <img loading="lazy" src="images/vlc-enable-tinyasr.png" alt="VLC Advanced Preferences showing TinyASR real-time AI subtitles enabled under Audio Filters" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
         <figcaption style="margin-top: 10px; font-size: 0.9rem; color: var(--muted);">
           <strong>Tools → Preferences → Show settings: All → Audio → Filters</strong> — check <strong>TinyASR real-time AI subtitles</strong> and click <strong>Save</strong>.
         </figcaption>
@@ -504,6 +519,17 @@
         <li><strong>Custom folder path:</strong> Update <code>tinyasr-worker-path</code> under <strong>Audio → Filters → TinyASR</strong> if extracted elsewhere.</li>
         <li><strong>Uninstall anytime:</strong> Double-click <code>Uninstall_TinyASR_VLC.bat</code> and approve UAC.</li>
       </ul>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <h2>FAQ</h2>
+      </div>
+      <details class="faq"><summary>Does it change my VLC audio?</summary><p>No. The filter passes audio through untouched and only copies decoded samples to a lock-free buffer for transcription.</p></details>
+      <details class="faq"><summary>Which languages are supported?</summary><p>The bundled model covers English, Russian and Ukrainian. English is the default.</p></details>
+      <details class="faq"><summary>Does it need internet or a GPU?</summary><p>No. Everything runs offline on your CPU after install.</p></details>
+      <details class="faq"><summary>Does it work with VLC 4 or 32-bit VLC?</summary><p>Only 64-bit VLC 3.0.x is supported (tested on 3.0.24). VLC 4 has not been tested.</p></details>
+      <details class="faq"><summary>How do I uninstall?</summary><p>Run <code>Uninstall_TinyASR_VLC.bat</code> and approve the UAC prompt.</p></details>
     </section>
 
     <section id="credits">
