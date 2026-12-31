@@ -1,0 +1,20 @@
+# Build artifacts
+/target/
+/vlc-plugin/build/
+!/vlc-plugin/build/libtinyasr_plugin.dll
+
+# Large downloaded SDKs & archives
+/vlc-sdk/
+*.tar.xz
+*.zip
+*.7z
+
+# Model binaries (download via scripts/download_models.ps1)
+/models/*.tzf
+/models/*.onnx
+/models/*.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
