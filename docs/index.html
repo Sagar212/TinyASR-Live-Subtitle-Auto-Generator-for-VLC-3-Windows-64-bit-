@@ -353,15 +353,15 @@
 
   <header>
     <div class="container">
-      <div class="badge"><span class="pulse"></span> Free &amp; Open Source &bull; MIT License &bull; Windows 11 64-bit</div>
+      <div class="badge"><span class="pulse"></span> v0.2.0 &bull; Free &amp; Open Source &bull; MIT License &bull; Windows 11 64-bit</div>
       <h1>Live Offline AI Subtitles for <span class="grad">VLC Media Player 3</span></h1>
       <p class="lead">
         Auto-generate accurate real-time subtitles directly inside standard, unmodified <strong>VLC 3.0.24</strong> — powered by <strong>TinyASR</strong> and <strong>Silero VAD</strong>. Works even when VLC volume is <strong>0% or muted</strong>.
       </p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases/download/v0.1.0/VLC-TinyASR-Live-Subtitles-v0.1.0-win64.zip">
-          ⬇ Download Plugin v0.1.0
+        <a class="btn btn-primary" href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/releases/download/v0.2.0/VLC-TinyASR-Live-Subtitles-v0.2.0-win64.zip">
+          ⬇ Download Plugin v0.2.0
         </a>
         <a class="btn btn-vlc" href="https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe" target="_blank" rel="noopener">
           🎬 Official VLC 3.0.24 (Win64)
@@ -400,6 +400,17 @@
         <div class="node hl">Rust Worker + Silero VAD</div>
         <span class="arrow">→</span>
         <div class="node">Native VLC OSD Subtitles</div>
+      </div>
+
+      <div class="grid" style="margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+        <figure style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 10px;">
+          <img src="images/live-sub-1.jpg" alt="Live TinyASR subtitle in VLC: We're coming too..." style="width: 100%; height: auto; border-radius: 8px; display: block;" />
+          <figcaption style="margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center;">Real-time partial caption with natural punctuation</figcaption>
+        </figure>
+        <figure style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 10px;">
+          <img src="images/live-sub-2.jpg" alt="Live TinyASR subtitle in VLC: Well, that rules you out, Pip." style="width: 100%; height: auto; border-radius: 8px; display: block;" />
+          <figcaption style="margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: center;">Clean native VLC OSD rendering — 100% offline</figcaption>
+        </figure>
       </div>
 
       <div class="grid" style="margin-top: 24px;">
@@ -448,7 +459,7 @@
         </div>
         <div class="step">
           <div class="step-num">1</div>
-          <div><strong>Extract &amp; Install:</strong> Download <code>VLC-TinyASR-Live-Subtitles-v0.1.0-win64.zip</code>, extract it, double-click <code>Install_TinyASR_VLC.bat</code>, and click <strong>Yes</strong> on the UAC prompt.</div>
+          <div><strong>Extract &amp; Install:</strong> Download <code>VLC-TinyASR-Live-Subtitles-v0.2.0-win64.zip</code>, extract it, double-click <code>Install_TinyASR_VLC.bat</code>, and click <strong>Yes</strong> on the UAC prompt.</div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
@@ -458,6 +469,25 @@
           <div class="step-num">3</div>
           <div><strong>Restart &amp; Play:</strong> Restart VLC and play any video — live subtitles start and display automatically at the bottom of the screen.</div>
         </div>
+      </div>
+
+      <figure style="margin-top: 24px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px; padding: 14px; text-align: center;">
+        <img src="images/vlc-enable-tinyasr.png" alt="VLC Advanced Preferences showing TinyASR real-time AI subtitles enabled under Audio Filters" style="width: 100%; height: auto; border-radius: 10px; display: block;" />
+        <figcaption style="margin-top: 10px; font-size: 0.9rem; color: var(--muted);">
+          <strong>Tools → Preferences → Show settings: All → Audio → Filters</strong> — check <strong>TinyASR real-time AI subtitles</strong> and click <strong>Save</strong>.
+        </figcaption>
+      </figure>
+      <div class="card" style="margin-top: 24px;">
+        <h3>What's New in v0.2.0</h3>
+        <p style="margin-bottom: 10px;">Engineering &amp; reliability release (preserves bit-identical pre-mute audio playback):</p>
+        <ul style="margin-left: 18px; color: var(--muted); font-size: 0.93rem; display: grid; gap: 6px;">
+          <li><strong>TinyASR pinned to Apache-2.0</strong> (<code>ded454fb</code>) with full <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">THIRD-PARTY-NOTICES.md</a>.</li>
+          <li><strong>Crash fix (<code>0xc0000374</code>):</strong> Safe <code>msvcrt!free</code> handling for <code>var_InheritString</code> and <code>INPUT_GET_VOUTS</code> across UCRT/MSVCRT heaps.</li>
+          <li><strong>C11 atomic ring buffer</strong> + automatic TCP reconnect on malformed/truncated frames + worker auto-restart with backoff.</li>
+          <li><strong>Smoother subtitles:</strong> Duplicate/flicker suppression, dynamic OSD duration, and active-client isolation across track switches.</li>
+          <li><strong>Portable installer:</strong> Zero hard-coded paths — auto-registers worker path in <code>%LOCALAPPDATA%\TinyASR-VLC\worker_path.txt</code>, plus idle worker auto-exit (180 s).</li>
+          <li><strong>Tunable VLC options:</strong> Added <code>tinyasr-threads</code>, <code>tinyasr-beam</code>, and <code>tinyasr-low-cpu</code> (up to ~61% lower CPU at <code>threads=4, low_cpu=true</code>).</li>
+        </ul>
       </div>
     </section>
 
@@ -482,11 +512,11 @@
         <p>Proudly built on open-source software and shared freely under the MIT License.</p>
       </div>
       <ul class="clean">
-        <li><strong>TinyASR Engine:</strong> <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">dkaraush/tinyasr</a> — lightweight INT4 streaming speech recognition in Rust.</li>
-        <li><strong>Model Packs:</strong> <a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TelegramMessenger/TinyASR</a> on Hugging Face (<code>en-ru-uk.tzf</code> &amp; <code>silero_vad.onnx</code>).</li>
-        <li><strong>Voice Activity Detection:</strong> <a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD</a> — suppresses silence and non-speech audio.</li>
-        <li><strong>Media Player:</strong> <a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">VideoLAN VLC Media Player 3.0.24</a> — official <code>audio filter</code> plugin API.</li>
-        <li><strong>Author &amp; License:</strong> <a href="https://github.com/Sagar212" target="_blank" rel="noopener">Sagar Jadhav</a> — <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</li>
+        <li><strong>TinyASR Engine:</strong> <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">dkaraush/tinyasr</a> — lightweight INT4 streaming speech recognition in Rust (<strong>Apache-2.0</strong> upstream).</li>
+        <li><strong>Model Packs:</strong> <a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TelegramMessenger/TinyASR</a> on Hugging Face (<code>en-ru-uk.tzf</code>, Apache-2.0, &amp; <code>silero_vad.onnx</code>, MIT).</li>
+        <li><strong>Voice Activity Detection:</strong> <a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD</a> — suppresses silence and non-speech audio (MIT).</li>
+        <li><strong>Media Player:</strong> <a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">VideoLAN VLC Media Player 3.0.24</a> — official <code>audio filter</code> plugin API (LGPL-2.1-or-later, dynamically linked).</li>
+        <li><strong>Author &amp; License:</strong> <a href="https://github.com/Sagar212" target="_blank" rel="noopener">Sagar Jadhav</a> — <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> &bull; <a href="https://github.com/Sagar212/TinyASR-Live-Subtitle-Auto-Generator-for-VLC-3-Windows-64-bit-/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">Third-Party Notices</a>.</li>
       </ul>
     </section>
   </main>

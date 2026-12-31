@@ -1,20 +1,33 @@
-﻿# download_models.ps1 — Download TinyASR model files into models/
+﻿# download_models.ps1 — Download TinyASR model files from TelegramMessenger/TinyASR on Hugging Face
 param(
-    [string]$Language = "en"
+    [string]$ModelPack = "en-ru-uk"
 )
 
 $ErrorActionPreference = "Stop"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $Root = Split-Path -Parent $PSScriptRoot
 $ModelsDir = Join-Path $Root "models"
 New-Item -ItemType Directory -Force -Path $ModelsDir | Out-Null
 
-Write-Host "=== TinyASR Model Setup ===" -ForegroundColor Cyan
-Write-Host "Language requested: $Language"
-Write-Host "Target directory:   $ModelsDir"
-Write-Host ""
-Write-Host "TinyASR INT4 models (.tzf) and silero_vad.onnx are hosted by dkaraush/tinyasr." -ForegroundColor Yellow
-Write-Host "Visit https://github.com/dkaraush/tinyasr/releases or https://huggingface.co/dkaraush/tinyasr" -ForegroundColor Yellow
-Write-Host "Download:"
-Write-Host "  1. <lang>.tzf (rename or pass via --model)"
-Write-Host "  2. silero_vad.onnx (pass via --vad)"
-Write-Host "and place both files in: $ModelsDir"
+function Decompress-Gzip($src, $dst) {
+    $in = [System.IO.File]::OpenRead($src)
+    $gz = New-Object System.IO.Compression.GzipStream($in, [System.IO.Compression.CompressionMode]::Decompress)
+    $out = [System.IO.File]::Create($dst)
+    try { $gz.CopyTo($out) } finally { $out.Close(); $gz.Close(); $in.Close() }
+}
+
+$VadGz = Join-Path $ModelsDir "silero_vad.onnx.gz"
+$VadOut = Join-Path $ModelsDir "silero_vad.onnx"
+Write-Host "Downloading silero_vad.onnx.gz..." -ForegroundColor Cyan
+Invoke-WebRequest -Uri "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz" -OutFile $VadGz -UseBasicParsing
+Decompress-Gzip $VadGz $VadOut
+Remove-Item $VadGz -Force
+Write-Host "Saved: $VadOut ($((Get-Item $VadOut).Length) bytes)" -ForegroundColor Green
+
+$AsrGz = Join-Path $ModelsDir "$ModelPack.tzf.gz"
+$AsrOut = Join-Path $ModelsDir "model.tzf"
+Write-Host "Downloading $ModelPack.tzf.gz..." -ForegroundColor Cyan
+Invoke-WebRequest -Uri "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/$ModelPack.tzf.gz" -OutFile $AsrGz -UseBasicParsing
+Decompress-Gzip $AsrGz $AsrOut
+Remove-Item $AsrGz -Force
+Write-Host "Saved: $AsrOut ($((Get-Item $AsrOut).Length) bytes)" -ForegroundColor Green

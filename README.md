@@ -22,12 +22,16 @@ Real-time, **100% offline** AI subtitles inside **VLC Media Player 3.0.x**. Work
 2. **Close VLC first**: The installer can't overwrite `libtinyasr_plugin.dll` while VLC is running.
 3. **Click Yes on UAC**: Administrator permission is required to copy into `C:\Program Files\`.
 4. **Keep folder together**: Don't move `vlc-tinyasr-worker.exe` or `models\` away from each other.
-5. **Custom folder path**: If extracted somewhere other than `j:\Git repo\VLC-TinyASR-Live-Subtitles`, update **`tinyasr-worker-path`** under **Tools → Preferences → All → Audio → Filters → TinyASR** to point to your `target\release\vlc-tinyasr-worker.exe`.
-6. **Audio crackling**: Try switching **Tools → Preferences → Audio → Output module** (e.g. `DirectX` vs `Windows Multimedia Device output`).
+5. **Custom folder path**: `Install_TinyASR_VLC.bat` automatically registers your extracted folder path in `%LOCALAPPDATA%\TinyASR-VLC\worker_path.txt` (no hard-coded paths). You can also override `tinyasr-worker-path` under **Tools → Preferences → All → Audio → Filters → TinyASR**.
+6. **Missing models**: Place `model.tzf` and `silero_vad.onnx` in `models\` (or run `scripts\download_models.ps1`).
+7. **Audio crackling**: Try switching **Tools → Preferences → Audio → Output module** (e.g. `DirectX` vs `Windows Multimedia Device output`).
 
 ## Uninstall
-Double-click **`Uninstall_TinyASR_VLC.bat`** → click **Yes**.
+Double-click **`Uninstall_TinyASR_VLC.bat`** → click **Yes** (removes plugin DLL, worker config, legacy Lua extension, and temp subtitle file).
 
-## Credits & License
-- Built on **[TinyASR](https://github.com/dkaraush/tinyasr)** (`tinyasr` Rust crate) and **Silero VAD**
-- Licensed under the **MIT License** (see `LICENSE`)
+## Credits & Third-Party Licenses
+- Original project source code: **MIT License** (see [LICENSE](LICENSE)).
+- **[TinyASR](https://github.com/dkaraush/tinyasr)** (engine) & **[TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR)** (`en-ru-uk.tzf` model): **Apache-2.0** upstream *(note: crates.io `tinyasr = "0.1.0"` was published under GPL-3.0-or-later prior to relicensing)*.
+- **[Silero VAD](https://github.com/snakers4/silero-vad)** (`silero_vad.onnx`): **MIT License**.
+- **VideoLAN VLC 3.0.24 plugin headers**: **LGPL-2.1-or-later** (dynamically linked at runtime).
+- Full dependency-by-dependency notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
