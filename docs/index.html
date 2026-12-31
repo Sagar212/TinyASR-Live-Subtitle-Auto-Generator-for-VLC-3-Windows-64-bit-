@@ -526,7 +526,7 @@
         <h2>FAQ</h2>
       </div>
       <details class="faq"><summary>Does it change my VLC audio?</summary><p>No. The filter passes audio through untouched and only copies decoded samples to a lock-free buffer for transcription.</p></details>
-      <details class="faq"><summary>Which languages are supported?</summary><p>The bundled model covers English, Russian and Ukrainian. English is the default.</p></details>
+      <details class="faq"><summary>Which languages are supported?</summary><p>The bundled model (<code>en-ru-uk.tzf</code>) supports <strong>English, Russian, and Ukrainian</strong> (default: <code>en</code>). Upstream TinyASR supports <strong>75 languages and script variants</strong> (such as Hindi, Marathi, Urdu, Spanish, French, German, Japanese, Korean, Chinese, Arabic, and more) via separate ~29–38 MiB <code>.tzf</code> packs on <a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">Hugging Face</a> — swap <code>models\model.tzf</code> and set <code>tinyasr-lang</code> in VLC preferences.</p></details>
       <details class="faq"><summary>Does it need internet or a GPU?</summary><p>No. Everything runs offline on your CPU after install.</p></details>
       <details class="faq"><summary>Does it work with VLC 4 or 32-bit VLC?</summary><p>Only 64-bit VLC 3.0.x is supported (tested on 3.0.24). VLC 4 has not been tested.</p></details>
       <details class="faq"><summary>How do I uninstall?</summary><p>Run <code>Uninstall_TinyASR_VLC.bat</code> and approve the UAC prompt.</p></details>
